@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.ts",
     "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "node scripts/preparar.ts",
     "test": "vitest run",
     "ataques": "node scripts/ataques.ts",
     "tipos": "tsc"

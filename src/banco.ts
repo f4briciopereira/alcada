@@ -55,7 +55,8 @@ async function abrirPostgres(url: string): Promise<Banco> {
 }
 
 async function abrirEmbutido(pasta?: string): Promise<Banco> {
-  const db = pasta ? new PGlite(pasta) : new PGlite();
+  // Cache menor que o padrão (128 MB), para caber em um servidor grátis de 512 MB.
+  const db = await PGlite.create({ dataDir: pasta, postgresqlconf: ["shared_buffers=8MB"] });
   await db.exec(esquema);
 
   return {

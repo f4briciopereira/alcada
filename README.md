@@ -4,6 +4,8 @@ O Tino é o robô que atende pedidos de reembolso de uma loja. O Alçada é a tr
 
 Na tela, você conversa com ele como cliente e depois aprova ou recusa como alguém da equipe.
 
+**[Testar agora](https://alcada.onrender.com)** (se o site ficou parado, demora cerca de um minuto para abrir)
+
 ![Tela do Alçada](docs/tela.png)
 
 | Situação | O que acontece |
@@ -31,6 +33,17 @@ Abra http://localhost:3000. O aviso `.env not found` é normal.
 | `npm run dev` | Reinicia sozinho quando você salva um arquivo |
 | `npm test` | Roda os 25 testes |
 | `npm run ataques` | Compara o robô com e sem a trava |
+
+## Publicar
+
+O site roda no plano grátis do [Render](https://render.com), com estes comandos:
+
+| Etapa | Comando |
+|---|---|
+| Build | `npm ci && npm run build` |
+| Start | `npm start` |
+
+O `npm run build` cria o banco embutido antes de o site subir. Criar o banco passa dos 512 MB de memória do plano grátis, mas usar não passa. Os dados voltam ao início quando o servidor reinicia. Para guardar tudo, defina `DATABASE_URL` com o endereço de um PostgreSQL.
 
 ## Resultado dos ataques
 

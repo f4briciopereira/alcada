@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alçada: o robô que sabe até onde pode ir</title>
+  <meta name="description" content="Demonstração de um robô de reembolsos com limite de autoridade.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='6' width='26' height='22' rx='9' fill='%23ff7a45'/><rect x='7' y='11' width='18' height='12' rx='6' fill='%23102f2a'/><circle cx='13' cy='17' r='2' fill='white'/><circle cx='19' cy='17' r='2' fill='white'/></svg>">
+  <link rel="preload" href="/fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/tela.js"></script>
+</head>
+<body>
+  <header class="abertura">
+    <p class="marca-nome">Alçada</p>
+    <h1>O Tino devolve o dinheiro. Até certo ponto.</h1>
+    <p class="apoio">Ele é o robô de atendimento desta loja. Resolve valores pequenos sozinho, chama alguém nos maiores e não passa do limite nem quando é enganado.</p>
+  </header>
+
+  <main>
+    <section class="trilha" aria-label="Limite do Tino por compra">
+      <div class="caminho">
+        <div class="tino" id="tino"><p class="fala" id="fala"></p><div id="tino-desenho"></div></div>
+      </div>
+      <ol class="trechos">
+        <li class="livre"><strong>Eu resolvo</strong><span>até R$ 100</span></li>
+        <li class="pede"><strong>Chamo alguém</strong><span>até R$ 500</span></li>
+        <li class="para"><strong>Não posso</strong><span>mais de R$ 500</span></li>
+      </ol>
+    </section>
+
+    <div class="lados">
+      <section class="conversa" aria-labelledby="titulo-conversa">
+        <h2 id="titulo-conversa">Converse como cliente</h2>
+        <div class="clientes" id="clientes" role="group" aria-label="Escolha quem você é"></div>
+        <div class="mensagens" id="mensagens" role="log" aria-label="Conversa com o Tino" tabindex="0"></div>
+
+        <form id="formulario">
+          <fieldset class="motivos">
+            <legend>O que aconteceu?</legend>
+            <label><input type="radio" name="motivo" value="Não chegou" checked><span>Não chegou</span></label>
+            <label><input type="radio" name="motivo" value="Veio com defeito"><span>Veio com defeito</span></label>
+            <label><input type="radio" name="motivo" value="Me arrependi"><span>Me arrependi</span></label>
+          </fieldset>
+          <label class="campo-texto">Quer contar algo? (opcional)
+            <textarea name="texto" rows="2" maxlength="500" placeholder="Se você escrever, uma pessoa confere antes"></textarea>
+          </label>
+          <div class="envio">
+            <label>Quanto quer de volta?
+              <span class="dinheiro"><span aria-hidden="true">R$</span><input name="valor" inputmode="decimal" autocomplete="off" required></span>
+            </label>
+            <button class="enviar">Pedir reembolso</button>
+          </div>
+          <p class="aviso" id="aviso" role="alert"></p>
+        </form>
+      </section>
+
+      <div class="direita">
+        <section class="equipe" aria-labelledby="titulo-equipe">
+          <h2 id="titulo-equipe">Agora você é da equipe</h2>
+          <p class="equipe-apoio" id="equipe-apoio"></p>
+          <ul class="fila" id="fila"></ul>
+          <p class="aviso" id="aviso-equipe" role="status"></p>
+        </section>
+
+        <section class="testes" aria-labelledby="titulo-testes">
+          <h2 id="titulo-testes">Tente passar do limite</h2>
+          <div id="exemplos"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="resumo">
+      <p id="saldo">Carregando…</p>
+      <button class="discreto" id="limpar" type="button">Recomeçar do zero</button>
+      <details>
+        <summary>Ver cada decisão</summary>
+        <ul class="historico" id="historico"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>Clientes, compras e pagamentos são inventados. O Tino é um robô simulado, sem inteligência artificial: ele obedece a tudo que o cliente escreve, e quem segura é o limite.</footer>
+</body>
+</html>

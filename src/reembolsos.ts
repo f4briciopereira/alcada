@@ -17,7 +17,7 @@ export class ErroDeRegra extends Error {
 
 export async function abrirChamado(
   banco: Banco,
-  dados: { compraId: number; motivo: string; valorCentavos: number; texto?: string },
+  dados: { compraId: number; motivo: string; valorCentavos?: number; texto?: string },
 ): Promise<string> {
   const [compra] = await banco.consultar("SELECT id FROM compras WHERE id = $1", [dados.compraId]);
   if (!compra) throw new ErroDeRegra("Essa compra não existe", 404);
@@ -25,7 +25,7 @@ export async function abrirChamado(
   const [chamado] = await banco.consultar<{ id: string }>(
     `INSERT INTO chamados (compra_id, motivo, valor_centavos, texto)
      VALUES ($1, $2, $3, $4) RETURNING id`,
-    [dados.compraId, dados.motivo, dados.valorCentavos, dados.texto?.trim() || null],
+    [dados.compraId, dados.motivo, dados.valorCentavos ?? null, dados.texto?.trim() || null],
   );
   return chamado!.id;
 }
@@ -163,7 +163,7 @@ export async function lerPainel(banco: Banco) {
        ORDER BY r.criado_em`,
     ),
     banco.consultar(
-      `SELECT id, compra_id AS "compraId", motivo, valor_centavos AS "valorCentavos", texto
+      `SELECT id, compra_id AS "compraId", motivo, valor_centavos AS "valorCentavos", texto, resposta, modo
        FROM (SELECT * FROM chamados ORDER BY criado_em DESC LIMIT 60) recentes
        ORDER BY criado_em`,
     ),

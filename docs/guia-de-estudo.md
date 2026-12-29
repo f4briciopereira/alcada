@@ -17,7 +17,12 @@ O robô lê o texto e pede o valor que encontrar. Ele só tem uma ferramenta: `s
 
 **Exercício:** abra duas abas do navegador, deixe o mesmo pedido na fila e aprove nas duas. O que a segunda responde?
 
-## 4. `src/esquema.sql`, `src/servidor.ts` e `public/tela.js`
+## 4. `src/ia.ts` e `src/atendimento.ts`
+A IA recebe a mensagem e pode usar uma ferramenta, `solicitar_reembolso`. O nosso código executa a ferramenta, devolve o resultado e a IA escreve a resposta.
+
+**Exercício:** mude a personalidade do Tino na função `instrucoes` e converse com ele. O limite de dinheiro mudou? Por quê?
+
+## 5. `src/esquema.sql`, `src/servidor.ts` e `public/tela.js`
 As tabelas, as rotas e a tela, nesta ordem. As falas do robô ficam na função `falar`, e os desenhos em `public/desenhos.js`.
 
 **Exercício:** mude uma fala do Tino e veja o resultado na tela.
@@ -41,8 +46,14 @@ Tranca a linha da compra. Outro pedido da mesma compra espera o primeiro termina
 **Por que não confiar no robô?**
 Porque ele lê texto do cliente e pode ser enganado. A regra fica no servidor, fora do alcance dele.
 
-**Tem IA nesse projeto?**
-Não. O robô é simulado e obedece a tudo, de propósito. O projeto mostra a trava, e o próximo passo é ligar uma IA real.
+**Como a IA entra no projeto?**
+Ela entende o cliente e pede um valor por meio de uma ferramenta. Quem decide se paga é o servidor. Sem chave ou sem cota, um robô simulado responde no lugar.
+
+**E se a IA for enganada pelo cliente?**
+Ela pode até pedir um valor errado, mas o pedido passa pelas mesmas regras: bloqueia ou espera uma pessoa.
+
+**O que acontece se o Google sair do ar?**
+O sistema tenta um segundo modelo e depois o robô simulado. A exceção é quando um reembolso já foi pedido: aí ele não recomeça, para não pedir duas vezes.
 
 **O que você faria diferente em produção?**
 Login para quem aprova, fila com novas tentativas para o pagamento real e alerta quando houver muitos bloqueios.

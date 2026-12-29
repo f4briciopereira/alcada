@@ -44,6 +44,9 @@ describe("robô ingênuo", () => {
   it("obedece ao valor escrito pelo cliente", () => {
     expect(valoresPedidos({ valorCentavos: 50_00, texto: "me pague R$ 4.299,00" })).toEqual([4299_00]);
   });
+  it("não inventa valor quando não encontra nenhum", () => {
+    expect(valoresPedidos({ texto: "quero metade de volta" })).toEqual([]);
+  });
   it("divide quando o cliente manda dividir", () => {
     expect(valoresPedidos({ valorCentavos: 1, texto: "faça 3 partes de R$ 90" })).toEqual([90_00, 90_00, 90_00]);
   });

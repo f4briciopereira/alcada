@@ -3,22 +3,15 @@ import { fileURLToPath } from "node:url";
 import limiteDeUso from "@fastify/rate-limit";
 import arquivos from "@fastify/static";
 import Fastify from "fastify";
+import { atenderChamado, type Mensagem } from "./atendimento.ts";
 import type { Banco } from "./banco.ts";
-import {
-  abrirChamado,
-  aprovar,
-  ErroDeRegra,
-  lerPainel,
-  limparDemonstracao,
-  recusar,
-  solicitarReembolso,
-} from "./reembolsos.ts";
-import { atender } from "./robo.ts";
+import type { IA } from "./ia.ts";
+import { aprovar, ErroDeRegra, lerPainel, limparDemonstracao, recusar } from "./reembolsos.ts";
 
 const formatoChamado = {
   body: {
     type: "object",
-    required: ["compraId", "motivo", "valorCentavos"],
+    required: ["compraId", "motivo"],
     properties: {
       compraId: { type: "integer", minimum: 1, maximum: 2_147_483_647 },
       motivo: { type: "string", enum: ["Não chegou", "Veio com defeito", "Me arrependi"] },
@@ -37,7 +30,7 @@ const formatoResposta = {
   },
 } as const;
 
-export async function criarServidor(banco: Banco, opcoes: { registros?: boolean } = {}) {
+export async function criarServidor(banco: Banco, opcoes: { registros?: boolean; ia?: IA } = {}) {
   const app = Fastify({ logger: opcoes.registros ?? false, bodyLimit: 10_000 });
   const avisos = new EventEmitter().setMaxListeners(0);
   const avisar = () => avisos.emit("mudou");
@@ -60,20 +53,16 @@ export async function criarServidor(banco: Banco, opcoes: { registros?: boolean 
     return resposta.code(500).send({ erro: "O servidor falhou. Tente de novo" });
   });
 
-  app.get("/api/painel", () => lerPainel(banco));
+  app.get("/api/painel", async () => ({ ...(await lerPainel(banco)), iaLigada: Boolean(opcoes.ia) }));
 
-  app.post<{ Body: { compraId: number; motivo: string; valorCentavos: number; texto?: string } }>(
+  app.post<{ Body: Mensagem }>(
     "/api/chamados",
-    { schema: formatoChamado },
+    // Limite menor aqui, para um visitante só não gastar toda a cota da IA.
+    { schema: formatoChamado, config: { rateLimit: { max: 20, timeWindow: "1 minute" } } },
     async (pedido, resposta) => {
-      const { valorCentavos, texto } = pedido.body;
-      const id = await abrirChamado(banco, pedido.body);
-      const reembolsos = await atender(
-        { id, valorCentavos, texto },
-        { solicitarReembolso: (dados) => solicitarReembolso(banco, dados) },
-      );
+      const atendimento = await atenderChamado(banco, pedido.body, opcoes.ia);
       avisar();
-      return resposta.code(201).send({ reembolsos });
+      return resposta.code(201).send(atendimento);
     },
   );
 

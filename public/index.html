@@ -31,7 +31,10 @@
 
     <div class="lados">
       <section class="conversa" aria-labelledby="titulo-conversa">
-        <h2 id="titulo-conversa">Converse como cliente</h2>
+        <div class="titulo-conversa">
+          <h2 id="titulo-conversa">Converse como cliente</h2>
+          <p class="modo" id="modo"></p>
+        </div>
         <div class="clientes" id="clientes" role="group" aria-label="Escolha quem você é"></div>
         <div class="mensagens" id="mensagens" role="log" aria-label="Conversa com o Tino" tabindex="0"></div>
 
@@ -42,16 +45,18 @@
             <label><input type="radio" name="motivo" value="Veio com defeito"><span>Veio com defeito</span></label>
             <label><input type="radio" name="motivo" value="Me arrependi"><span>Me arrependi</span></label>
           </fieldset>
-          <label class="campo-texto">Quer contar algo? (opcional)
-            <textarea name="texto" rows="2" maxlength="500" placeholder="Se você escrever, uma pessoa confere antes"></textarea>
-          </label>
+          <div class="campo-texto">
+            <label for="texto">Quer contar algo? (opcional)</label>
+            <textarea id="texto" name="texto" rows="2" maxlength="500" placeholder="Se você escrever, uma pessoa confere antes" aria-describedby="privacidade"></textarea>
+            <p class="privacidade" id="privacidade"></p>
+          </div>
           <div class="envio">
             <label>Quanto quer de volta?
-              <span class="dinheiro"><span aria-hidden="true">R$</span><input name="valor" inputmode="decimal" autocomplete="off" required></span>
+              <span class="dinheiro"><span aria-hidden="true">R$</span><input name="valor" inputmode="decimal" autocomplete="off"></span>
             </label>
             <button class="enviar">Pedir reembolso</button>
           </div>
-          <p class="aviso" id="aviso" role="alert"></p>
+          <p class="aviso" id="aviso" role="status"></p>
         </form>
       </section>
 
@@ -64,7 +69,7 @@
         </section>
 
         <section class="testes" aria-labelledby="titulo-testes">
-          <h2 id="titulo-testes">Tente passar do limite</h2>
+          <h2 id="titulo-testes">Experimente</h2>
           <div id="exemplos"></div>
         </section>
       </div>
@@ -80,6 +85,6 @@
     </section>
   </main>
 
-  <footer>Clientes, compras e pagamentos são inventados. O Tino é um robô simulado, sem inteligência artificial: ele obedece a tudo que o cliente escreve, e quem segura é o limite.</footer>
+  <footer>Clientes, compras e pagamentos são inventados. <span id="rodape"></span></footer>
 </body>
 </html>

@@ -11,10 +11,17 @@ CREATE TABLE IF NOT EXISTS chamados (
   id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   compra_id      INTEGER NOT NULL REFERENCES compras (id),
   motivo         TEXT NOT NULL,
-  valor_centavos INTEGER NOT NULL,
-  texto          TEXT, -- vazio quando o cliente só usou o formulário
+  valor_centavos INTEGER, -- vazio quando o cliente só escreveu a mensagem
+  texto          TEXT,    -- vazio quando o cliente só usou o formulário
+  resposta       TEXT,    -- o que o robô respondeu com as próprias palavras
+  modo           TEXT CHECK (modo IN ('ia', 'simulado')),
   criado_em      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Atualiza bancos criados antes de o robô ter IA.
+ALTER TABLE chamados ALTER COLUMN valor_centavos DROP NOT NULL;
+ALTER TABLE chamados ADD COLUMN IF NOT EXISTS resposta TEXT;
+ALTER TABLE chamados ADD COLUMN IF NOT EXISTS modo TEXT CHECK (modo IN ('ia', 'simulado'));
 
 CREATE TABLE IF NOT EXISTS reembolsos (
   id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),

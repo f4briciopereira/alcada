@@ -20,11 +20,12 @@ export type IA = {
 };
 
 // O segundo modelo só entra se o primeiro falhar. Os dois têm cota grátis.
-const MODELOS = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+// O mais leve vem primeiro: no teste em produção, o outro travou ou respondeu 503 (sobrecarga).
+const MODELOS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
 const MAX_RODADAS = 4;
 const MAX_PEDIDOS = 5;
 const PRAZO_TOTAL_MS = 30_000;
-const PRAZO_POR_CHAMADA_MS = 12_000;
+const PRAZO_POR_CHAMADA_MS = 10_000;
 const PAUSA_DEPOIS_DE_FALHAR_MS = 60_000;
 
 const reais = (centavos: number) =>
@@ -93,7 +94,7 @@ export function criarIA(opcoes: { chave: string; modelos?: string[]; endereco?: 
           generation_config: { thinking_level: "low", max_output_tokens: 1024 },
           input: passos,
         },
-        { timeout: tempo, maxRetries: 1 },
+        { timeout: tempo, maxRetries: 0 }, // em vez de insistir no mesmo modelo, passa para o próximo
       );
 
       const chamadas = r.steps.filter((p) => p.type === "function_call");
